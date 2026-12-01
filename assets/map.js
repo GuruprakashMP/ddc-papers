@@ -1,10 +1,9 @@
 /* Map page: the database as a tree that opens branch by branch.
  *
- * assets/data/map.json lists the chemistry areas with their paper counts. An area with
- * topics names its own file (map-<area>.json: kinds, then reactions, then papers), loaded
- * when the area is first opened; an area without them lists its methods, which open the
- * search. Opening a branch closes its open siblings, so the map stays readable. Papers are
- * shown PAPERS_STEP at a time; a paper opens at the publisher (its DOI). */
+ * assets/data/map.json lists the chemistry areas with their paper counts; each area's tree
+ * (map-<area>.json: topics, sub-topics or methods, authors, papers) is loaded when the area is
+ * first opened. Opening a branch closes its open siblings, so the map stays readable. Papers
+ * are shown PAPERS_STEP at a time; a paper opens at the publisher (its DOI). */
 (function () {
   "use strict";
   var box = document.getElementById("map");
@@ -47,23 +46,35 @@
   }
   var root = null;
 
-  function areaChildren(a, data) {
-    var area = a;
-    if (data) {                      // kinds, then reactions, then papers
-      return data.k.map(function (kb) {
-        var total = 0; kb[1].forEach(function (g) { total += g[1].length; });
-        var kind = node("topic", kb[0], total, area);
-        kind.children = kb[1].map(function (g) {
-          return node("topic", g[0], g[1].length, kind, { papers: g[1], shown: 0 });
-        });
-        return kind;
-      });
-    }
-    return (a.methods || []).map(function (m) {
-      return node("search", m[0], m[1], area, {
-        href: ROOT + "search.html?area=" + encodeURIComponent(a.name) + "&method=" + encodeURIComponent(m[0])
-      });
+  /* A node of an area file: a topic with sub-topics or methods ("k"), or with papers ("i");
+   * either may list authors ("a"). Paper rows are [title, DOI or URL, journal, year]. */
+  function row(d, i) {
+    var r = d.p[i] || [];
+    var link = /^https?:\/\//.test(r[1] || "") ? r[1] : "https://doi.org/" + r[1];
+    return [r[0] || "", link, d.j[r[2]] || "", r[3] || ""];
+  }
+  function build(j, parent, d) {
+    return node(j.i ? "group" : "topic", j.n, j.c, parent, {
+      spec: j.k || null, authorList: j.a || null, data: d, shown: 0,
+      papers: j.i ? j.i.map(function (i) { return row(d, i); }) : null
     });
+  }
+
+  function childrenOf(n) {
+    if (n.kind === "folder")
+      return n.authorList.map(function (a) {
+        return node("author", a[0], a[1].length, n, {
+          shown: 0, papers: a[1].map(function (i) { return row(n.data, i); }) });
+      });
+    var kids = [];
+    if (n.authorList) kids.push(node("folder", "Authors", n.authorList.length, n,
+                                     { authorList: n.authorList, data: n.data }));
+    if (n.spec) n.spec.forEach(function (j) { kids.push(build(j, n, n.data)); });
+    if (n.papers) {
+      n.children = kids;
+      kids = kids.concat(paperChildren(n));
+    }
+    return kids;
   }
 
   function paperChildren(n) {          // the papers shown so far, then "Show more"
@@ -158,7 +169,9 @@
     }
     var tip = el("title", {}, g);
     tip.textContent = n.kind === "search" ? "Open these papers in the search"
-      : n.kind === "more" ? n.left + " more papers" : (n.open ? "Close " : "Open ") + n.name;
+      : n.kind === "more" ? n.left + " more papers"
+      : n.kind === "folder" ? "Authors with at least two papers here (up to 30)"
+      : (n.open ? "Close " : "Open ") + n.name;
     return g;
   }
 
@@ -224,8 +237,7 @@
   function framing(n) {
     var s = size(), narrow = s.w < 600, kids = n.open && n.children ? n.children : [];
     var papers = kids.length && kids[0].kind === "paper";
-    var left = papers && narrow ? kids[0].tx - 8          // a phone: the titles, from the left
-      : papers || narrow || !n.parent ? n.tx : n.parent.tx;
+    var left = papers || narrow || !n.parent ? n.tx : n.parent.tx;
     var top = n.ty, bottom = n.ty, right = n.tx + pillWidth(n);
     kids.forEach(function (c) {
       top = Math.min(top, c.ty); bottom = Math.max(bottom, c.ty);
@@ -233,6 +245,9 @@
     });
     var k = Math.min(1, (s.h - 60) / Math.max(1, bottom - top + 40), (s.w - 32) / Math.max(1, right - left + 24));
     k = clampK(Math.max(k, narrow ? 0.75 : 0.5));
+    // A phone: when the branch and its children do not fit across, start at the children
+    // (the path above the map names the branch); paper titles always start at the left.
+    if (narrow && kids.length && (papers || (right - left + 24) * k > s.w - 32)) left = kids[0].tx - 10 / k;
     var mid = (bottom - top + 40) * k <= s.h - 30 ? (top + bottom) / 2 : top - 30 + (s.h / 2) / k;
     return { k: k, x: 16 - left * k, y: s.h / 2 - mid * k };
   }
@@ -271,7 +286,9 @@
     if (n.kind === "search") { location.href = n.href; return; }
     if (n.kind === "more") {
       var p = n.parent;
-      p.shown += PAPERS_STEP; p.children = paperChildren(p);
+      p.shown += PAPERS_STEP;
+      p.children = p.children.filter(function (c) { return c.kind !== "paper" && c.kind !== "more"; })
+        .concat(paperChildren(p));
       render(null);
       return;
     }
@@ -281,14 +298,16 @@
       if (n.loading) return;
       n.loading = true;
       getJSON(n.file, n.v).then(function (d) {
-        n.loading = false; n.children = areaChildren(n, d); n.open = true; render(n);
+        n.loading = false;
+        n.children = (d.k || []).map(function (j) { return build(j, n, d); });
+        n.open = true; render(n);
       }, function () {
         n.loading = false;
         message("This part of the map could not be loaded. Please reload the page.");
       });
       return;
     }
-    if (!n.children) n.children = n.papers ? paperChildren(n) : areaChildren(n, null);
+    if (!n.children) n.children = childrenOf(n);
     n.open = true;
     render(n);
   }
@@ -406,7 +425,7 @@
     var m = both[0];
     root = node("root", "All papers", m.total, null);
     root.children = (m.areas || []).map(function (a) {
-      var n = node("area", a.n, a.c, root, { file: a.f || "", v: a.v || "", methods: a.m || null });
+      var n = node("area", a.n, a.c, root, { file: a.f || "", v: a.v || "" });
       n.color = COLORS[a.n] || "#1e3a6e";
       return n;
     });

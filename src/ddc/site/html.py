@@ -22,6 +22,7 @@ from ..models import Paper
 NAV_ITEMS = (
     ("index.html", "Latest"),
     ("search.html", "Search"),
+    ("map.html", "Map"),
     ("journals.html", "Journals"),
     ("authors.html", "Authors"),
     ("categories/index.html", "Categories"),

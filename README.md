@@ -14,6 +14,8 @@ chemistry and more.
   GitHub Pages.
 * **Fully automatic.** A GitHub Actions workflow collects, deduplicates,
   classifies, stores, regenerates the site, and commits - every day.
+* **Map.** `map.html` shows every paper as a tree that opens branch by branch:
+  chemistry area, topic, method, authors and papers.
 
 ## Quick start (local)
 
@@ -97,7 +99,7 @@ src/ddc/                pipeline package (stdlib only)
 data/papers/YYYY/MM.json  the index (metadata only)
 data/state/seen.json    dedup keys of every paper ever seen
 tests/                  unit tests (unittest)
-index.html, search.html, archive/, ...   the generated website
+index.html, search.html, map.html, archive/, ...   the generated website
 ```
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for design decisions,

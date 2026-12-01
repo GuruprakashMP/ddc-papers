@@ -58,9 +58,9 @@ The OpenAlex lookups of a daily run stop after 20 minutes (`LOOKUP_BUDGET`); rec
 looked up are not judged and wait for the next run, so the workflow stays inside its time limit.
 
 `python -m ddc rescreen --meta <OpenAlex details>` judges the whole store again.
-`python -m ddc topics --meta <OpenAlex details>` sets every paper's sub-topic (`topics.py`,
-Catalysis only for now) for the map page (`map.html`, `assets/map.js`); new papers get one in
-the daily run.
+`python -m ddc topics --meta <OpenAlex details>` sets every paper's topic in its area
+(`topics.py`) for the map page (`map.html`, `assets/map.js`); new papers get one in the daily
+run.
 
 ### Deduplication via a persisted seen-set
 `data/state/seen.json` maps `doi:<normalized>` and `title:<sha1>` keys to

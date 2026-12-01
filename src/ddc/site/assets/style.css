@@ -378,3 +378,7 @@ main { min-height: 60vh; padding-bottom: 40px; }
 .mn-title { font: 500 14px var(--serif); fill: var(--text); }
 .mn-meta { font: 400 12px var(--sans); fill: var(--text-3); }
 .mn-paper a:hover .mn-title, .mn-paper a:focus .mn-title { fill: var(--blue); text-decoration: underline; }
+.mn-folder .mn-pill { fill: var(--blue-soft); stroke: var(--blue-line); }
+.mn-folder .mn-label { fill: var(--blue); }
+.mn-author .mn-dot { fill: #fff; stroke: currentColor; stroke-width: 1.5; }
+.mn-author .mn-label { font-weight: 500; }

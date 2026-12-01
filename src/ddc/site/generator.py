@@ -46,7 +46,7 @@ from ..models import Paper, normalize_doi
 from ..settings import ASSETS_SRC_DIR, SITE_DIR, Settings
 from ..store import PaperStore
 from ..taxonomy import ALL_NAMES, AREAS, AREA_NAMES, METHOD_NAMES, METHODS, area_of
-from ..topics import GENERAL_KIND, OTHER_REACTIONS
+from ..topics import GENERAL, GENERAL_KIND, OTHER_REACTIONS, OTHER_SUB
 from .html import (AUTHORS_SHOWN, _q, esc, month_name, page, page_head, paper_card,
                    paper_link, pretty_date, short_date, txt)
 
@@ -398,56 +398,88 @@ def _js_page(kind: str, title: str, lede: str, ctx: dict) -> str:
                 active=f"{kind}.html", path=f"{kind}.html", description=lede, **ctx)
 
 
-# The map page (map.html, assets/map.js): areas, then their sub-topics (topics.py), then papers.
-# Areas without sub-topics yet show their methods, which open the search.
-MAP_MIN_GROUP = 5          # smaller reaction groups join "Other reactions"
+# The map page (map.html, assets/map.js): areas, their topics (topics.py), the methods inside
+# a large topic, then papers; every topic also lists its authors with several papers there.
+MAP_MIN_GROUP = 5          # smaller second-level groups join the area's "Other ..." group
+MAP_SPLIT = 40             # a topic with more papers is split by method
+MAP_AUTHORS = 30           # authors listed per topic (those with at least 2 papers there)
 
 
 def _map_slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
+def _map_group(name: str, idx: List[int], rows: List[Paper]) -> dict:
+    """A topic: its papers (indices into the file's paper list, newest first), split by method
+    when large, and its authors with at least two papers in it."""
+    node = {"n": name, "c": len(idx)}
+    tally: Dict[str, List[int]] = defaultdict(list)
+    for i in idx:
+        for a in rows[i].authors:
+            tally[a].append(i)
+    authors = sorted((a for a in tally if len(tally[a]) >= 2), key=lambda a: (-len(tally[a]), a))
+    if authors:
+        node["a"] = [[a, tally[a]] for a in authors[:MAP_AUTHORS]]
+    if len(idx) > MAP_SPLIT:
+        by_method: Dict[str, List[int]] = defaultdict(list)
+        for i in idx:
+            for m in rows[i].categories[1:]:
+                if m in METHOD_NAMES:
+                    by_method[m].append(i)
+        node["k"] = [{"n": m, "c": len(v), "i": v}
+                     for m, v in sorted(by_method.items(), key=lambda x: (-len(x[1]), x[0]))]
+    else:
+        node["i"] = idx
+    return node
+
+
 def _write_map(papers: List[Paper], data_dir: Path, generated: str) -> None:
-    """map.json (areas with counts) and map-<area>.json (sub-topics and papers) per mapped area."""
+    """map.json (the areas with counts) and map-<area>.json per area: "j" journals, "p" papers
+    [title, DOI or URL, journal index, year], "k" the tree (see _map_group)."""
     by_area: Dict[str, List[Paper]] = defaultdict(list)
     for p in papers:
         if p.categories and p.categories[0] in AREA_NAMES:
             by_area[p.categories[0]].append(p)
     areas = []
     for area in sorted(by_area, key=lambda a: (-len(by_area[a]), a)):
-        items = by_area[area]
-        entry = {"n": area, "c": len(items)}
-        if any(p.topic for p in items):
-            kinds: Dict[str, Dict[str, List[Paper]]] = defaultdict(lambda: defaultdict(list))
-            for p in items:
-                kind, _, reaction = (p.topic or f"{GENERAL_KIND} / {OTHER_REACTIONS}").partition(" / ")
-                kinds[kind][reaction or OTHER_REACTIONS].append(p)
-            tree = []
-            for kind in sorted(kinds, key=lambda k: (k == GENERAL_KIND, -sum(map(len, kinds[k].values())), k)):
-                groups = kinds[kind]
-                for name in [g for g in groups if g != OTHER_REACTIONS and len(groups[g]) < MAP_MIN_GROUP]:
-                    groups[OTHER_REACTIONS].extend(groups.pop(name))
-                branch = []
-                for name in sorted(groups, key=lambda g: (g == OTHER_REACTIONS, -len(groups[g]), g)):
-                    rows = sorted(groups[name], key=lambda p: (_sort_date(p), p.id), reverse=True)
-                    branch.append([name, [[p.title, paper_link(p), p.journal, (p.published or "")[:4]]
-                                          for p in rows]])
-                tree.append([kind, branch])
-            entry["f"] = f"map-{_map_slug(area)}.json"
-            entry["v"] = _dump(data_dir / entry["f"], {"k": tree})
-        else:
-            methods = Counter(c for p in items for c in p.categories[1:] if c in METHOD_NAMES)
-            entry["m"] = [[m, n] for m, n in sorted(methods.items(), key=lambda x: (-x[1], x[0]))]
-        areas.append(entry)
+        rows = sorted(by_area[area], key=lambda p: (_sort_date(p), p.id), reverse=True)
+        general = GENERAL_KIND if area == "Catalysis" else GENERAL
+        other = OTHER_REACTIONS if area == "Catalysis" else OTHER_SUB
+        tops: Dict[str, Dict[str, List[int]]] = defaultdict(lambda: defaultdict(list))
+        for i, p in enumerate(rows):
+            top, _, sub = (p.topic or general).partition(" / ")
+            tops[top][sub].append(i)
+        tree = []
+        for top in sorted(tops, key=lambda t: (t == general, -sum(map(len, tops[t].values())), t)):
+            subs = tops[top]
+            if list(subs) == [""]:
+                tree.append(_map_group(top, subs[""], rows))
+                continue
+            for name in [g for g in subs if g in ("", other) or len(subs[g]) < MAP_MIN_GROUP]:
+                if name != other:
+                    subs[other].extend(subs.pop(name))
+            subs[other].sort()
+            kids = [_map_group(g, subs[g], rows)
+                    for g in sorted(subs, key=lambda g: (g == other, -len(subs[g]), g)) if subs[g]]
+            tree.append({"n": top, "c": sum(k["c"] for k in kids), "k": kids})
+        journals = sorted({p.journal for p in rows})
+        jidx = {j: i for i, j in enumerate(journals)}
+        payload = {"j": journals,
+                   "p": [[p.title, p.doi or p.url, jidx[p.journal], (p.published or "")[:4]] for p in rows],
+                   "k": tree}
+        f = f"map-{_map_slug(area)}.json"
+        areas.append({"n": area, "c": len(rows), "f": f, "v": _dump(data_dir / f, payload)})
     _dump(data_dir / "map.json", {"generated": generated, "total": len(papers), "areas": areas})
 
 
 def _map_page(ctx: dict) -> str:
     content = f"""
-{page_head("Map", "The database as a tree: chemistry areas, then their topics, then the papers. "
-           "Click a branch to open it and a paper to read it. Drag to move, scroll or pinch to zoom.")}
-<p class="map-note">Trial: Catalysis is mapped down to its papers. The other areas list their
-data-driven methods, which open in the search; a paper with several methods is counted under each.</p>
+{page_head("Map", "Every paper in the database as a tree: chemistry areas, their topics, the "
+           "methods inside large topics, and the papers. Click a branch to open it and a paper to "
+           "read it. Drag to move, scroll or pinch to zoom.")}
+<p class="map-note">Topics come from words in each paper's title and abstract, so a paper can
+sit in a neighbouring topic. A paper with several methods appears under each. Each topic's
+Authors branch lists up to 30 authors with at least two papers in it.</p>
 <div class="map-bar" id="map-bar">
   <nav class="map-path" id="map-path" aria-label="Open branch"></nav>
   <span class="grow"></span>
@@ -631,8 +663,8 @@ def _atom(feed: List[Paper], now: dt.datetime, base: str, ctx: dict) -> str:
 
 def _sitemap(base: str, months: List[Tuple[str, str]], now: dt.datetime) -> str:
     today = now.date().isoformat()
-    urls = [("", today), ("search.html", ""), ("journals.html", ""), ("authors.html", ""),
-            ("categories/index.html", today), ("archive/index.html", today),
+    urls = [("", today), ("search.html", ""), ("map.html", today), ("journals.html", ""),
+            ("authors.html", ""), ("categories/index.html", today), ("archive/index.html", today),
             ("about.html", today)]
     urls += sorted(months, reverse=True)
     body = "".join(
