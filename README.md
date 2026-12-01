@@ -15,7 +15,7 @@ chemistry and more.
 * **Fully automatic.** A GitHub Actions workflow collects, deduplicates,
   classifies, stores, regenerates the site, and commits - every day.
 * **Map.** `map.html` shows every paper as a tree that opens branch by branch:
-  chemistry area, topic, method, authors and papers.
+  chemistry area, topic (and, in large topics, method) and papers.
 
 ## Quick start (local)
 

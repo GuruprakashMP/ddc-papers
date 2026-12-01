@@ -1,7 +1,7 @@
 /* Map page: the database as a tree that opens branch by branch.
  *
  * assets/data/map.json lists the chemistry areas with their paper counts; each area's tree
- * (map-<area>.json: topics, sub-topics or methods, authors, papers) is loaded when the area is
+ * (map-<area>.json: topics, sub-topics, papers and methods) is loaded when the area is
  * first opened. Opening a branch closes its open siblings, so the map stays readable. Papers
  * are shown PAPERS_STEP at a time; a paper opens at the publisher (its DOI). */
 (function () {
@@ -46,35 +46,25 @@
   }
   var root = null;
 
-  /* A node of an area file: a topic with sub-topics or methods ("k"), or with papers ("i");
-   * either may list authors ("a"). Paper rows are [title, DOI or URL, journal, year]. */
+  /* A node of an area file: a topic with sub-topics ("k"), or with papers ("i") and, when
+   * large, the same papers by method ("k"). Paper rows are [title, DOI or URL, journal, year]. */
   function row(d, i) {
     var r = d.p[i] || [];
     var link = /^https?:\/\//.test(r[1] || "") ? r[1] : "https://doi.org/" + r[1];
     return [r[0] || "", link, d.j[r[2]] || "", r[3] || ""];
   }
   function build(j, parent, d) {
-    return node(j.i ? "group" : "topic", j.n, j.c, parent, {
-      spec: j.k || null, authorList: j.a || null, data: d, shown: 0,
-      papers: j.i ? j.i.map(function (i) { return row(d, i); }) : null
-    });
+    var rows = j.i ? j.i.map(function (i) { return row(d, i); }) : null;
+    return node(rows && !j.k ? "group" : "topic", j.n, j.c, parent,
+                { spec: j.k || null, data: d, shown: 0, all: j.k ? rows : null, papers: j.k ? null : rows });
   }
 
+  /* A large topic: "All papers" first, then one branch per method. */
   function childrenOf(n) {
-    if (n.kind === "folder")
-      return n.authorList.map(function (a) {
-        return node("author", a[0], a[1].length, n, {
-          shown: 0, papers: a[1].map(function (i) { return row(n.data, i); }) });
-      });
     var kids = [];
-    if (n.authorList) kids.push(node("folder", "Authors", n.authorList.length, n,
-                                     { authorList: n.authorList, data: n.data }));
+    if (n.all) kids.push(node("all", "All papers", n.all.length, n, { papers: n.all, shown: 0 }));
     if (n.spec) n.spec.forEach(function (j) { kids.push(build(j, n, n.data)); });
-    if (n.papers) {
-      n.children = kids;
-      kids = kids.concat(paperChildren(n));
-    }
-    return kids;
+    return n.papers ? paperChildren(n) : kids;
   }
 
   function paperChildren(n) {          // the papers shown so far, then "Show more"
@@ -170,7 +160,7 @@
     var tip = el("title", {}, g);
     tip.textContent = n.kind === "search" ? "Open these papers in the search"
       : n.kind === "more" ? n.left + " more papers"
-      : n.kind === "folder" ? "Authors with at least two papers here (up to 30)"
+      : n.kind === "all" ? "Every paper in " + n.parent.name + ", newest first"
       : (n.open ? "Close " : "Open ") + n.name;
     return g;
   }
@@ -423,7 +413,7 @@
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : Promise.resolve();
   Promise.all([getJSON("map.json"), fontsReady]).then(function (both) {
     var m = both[0];
-    root = node("root", "All papers", m.total, null);
+    root = node("root", "All areas", m.total, null);
     root.children = (m.areas || []).map(function (a) {
       var n = node("area", a.n, a.c, root, { file: a.f || "", v: a.v || "" });
       n.color = COLORS[a.n] || "#1e3a6e";

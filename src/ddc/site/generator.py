@@ -398,11 +398,10 @@ def _js_page(kind: str, title: str, lede: str, ctx: dict) -> str:
                 active=f"{kind}.html", path=f"{kind}.html", description=lede, **ctx)
 
 
-# The map page (map.html, assets/map.js): areas, their topics (topics.py), the methods inside
-# a large topic, then papers; every topic also lists its authors with several papers there.
+# The map page (map.html, assets/map.js): areas, their topics (topics.py), then papers; a
+# large topic offers all its papers and a branch per method.
 MAP_MIN_GROUP = 5          # smaller second-level groups join the area's "Other ..." group
-MAP_SPLIT = 40             # a topic with more papers is split by method
-MAP_AUTHORS = 30           # authors listed per topic (those with at least 2 papers there)
+MAP_SPLIT = 40             # a topic with more papers also gets a branch per method
 
 
 def _map_slug(name: str) -> str:
@@ -410,16 +409,9 @@ def _map_slug(name: str) -> str:
 
 
 def _map_group(name: str, idx: List[int], rows: List[Paper]) -> dict:
-    """A topic: its papers (indices into the file's paper list, newest first), split by method
-    when large, and its authors with at least two papers in it."""
-    node = {"n": name, "c": len(idx)}
-    tally: Dict[str, List[int]] = defaultdict(list)
-    for i in idx:
-        for a in rows[i].authors:
-            tally[a].append(i)
-    authors = sorted((a for a in tally if len(tally[a]) >= 2), key=lambda a: (-len(tally[a]), a))
-    if authors:
-        node["a"] = [[a, tally[a]] for a in authors[:MAP_AUTHORS]]
+    """A topic: its papers ("i", indices into the file's paper list, newest first) and, when
+    large, the same papers by method ("k"; a paper with several methods is under each)."""
+    node = {"n": name, "c": len(idx), "i": idx}
     if len(idx) > MAP_SPLIT:
         by_method: Dict[str, List[int]] = defaultdict(list)
         for i in idx:
@@ -428,8 +420,6 @@ def _map_group(name: str, idx: List[int], rows: List[Paper]) -> dict:
                     by_method[m].append(i)
         node["k"] = [{"n": m, "c": len(v), "i": v}
                      for m, v in sorted(by_method.items(), key=lambda x: (-len(x[1]), x[0]))]
-    else:
-        node["i"] = idx
     return node
 
 
@@ -474,12 +464,12 @@ def _write_map(papers: List[Paper], data_dir: Path, generated: str) -> None:
 
 def _map_page(ctx: dict) -> str:
     content = f"""
-{page_head("Map", "Every paper in the database as a tree: chemistry areas, their topics, the "
-           "methods inside large topics, and the papers. Click a branch to open it and a paper to "
-           "read it. Drag to move, scroll or pinch to zoom.")}
+{page_head("Map", "Every paper in the database as a tree: chemistry areas, their topics and the "
+           "papers. Click a branch to open it and a paper to read it. Drag to move, scroll or pinch "
+           "to zoom.")}
 <p class="map-note">Topics come from words in each paper's title and abstract, so a paper can
-sit in a neighbouring topic. A paper with several methods appears under each. Each topic's
-Authors branch lists up to 30 authors with at least two papers in it.</p>
+sit in a neighbouring topic. A large topic opens to all its papers and to one branch per method;
+a paper with several methods is under each of them.</p>
 <div class="map-bar" id="map-bar">
   <nav class="map-path" id="map-path" aria-label="Open branch"></nav>
   <span class="grow"></span>
