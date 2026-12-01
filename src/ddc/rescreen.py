@@ -19,6 +19,7 @@ from .models import RawRecord
 from .pipeline import judge
 from .store import PaperStore
 from .taxonomy import AREA_NAMES, METHOD_NAMES
+from .topics import topic
 
 
 def load_meta(path: Path) -> Dict[str, dict]:
@@ -59,6 +60,7 @@ def rescreen(meta_path: Path, labels_path: Optional[Path] = None, dry_run: bool 
             ok, prob, cats, reason = judge(rec)
         if ok:
             p.categories, p.tags, p.relevance_score = cats, [], int(round(prob * 100))
+            p.topic = topic(cats[0] if cats else "", p.title, abstract)
             kept.append(p)
             report["kept"] += 1
             report["area: " + (cats[0] if cats else "none")] += 1
@@ -68,4 +70,22 @@ def rescreen(meta_path: Path, labels_path: Optional[Path] = None, dry_run: bool 
     report["before"] = len(papers)
     if not dry_run:
         store.rewrite(kept)
+    return report
+
+
+def assign_topics(meta_path: Optional[Path] = None, dry_run: bool = False) -> Counter:
+    """Set every stored paper's sub-topic (topics.py) from its title and, where ``meta_path``
+    has it, its abstract. Nothing else changes."""
+    store = PaperStore()
+    papers = store.load_all()
+    meta = load_meta(meta_path) if meta_path else {}
+    report: Counter = Counter()
+    for p in papers:
+        abstract = (meta.get(p.id) or {}).get("abstract") or ""
+        p.topic = topic(p.categories[0] if p.categories else "", p.title, abstract)
+        if p.topic:
+            report[p.topic.split(" / ")[0]] += 1
+    report["papers"] = len(papers)
+    if not dry_run:
+        store.rewrite(papers)
     return report

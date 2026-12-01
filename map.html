@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map · DataDrivenChemistryPapers</title>
+<meta name="description" content="Every paper in the database as a tree of chemistry areas, topics and papers.">
+<meta name="theme-color" content="#1e3a6e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DataDrivenChemistryPapers">
+<meta property="og:title" content="Map · DataDrivenChemistryPapers">
+<meta property="og:description" content="Every paper in the database as a tree of chemistry areas, topics and papers.">
+<link rel="canonical" href="https://guruprakashmp.github.io/ddc-papers/map.html">
+<meta property="og:url" content="https://guruprakashmp.github.io/ddc-papers/map.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/atom+xml" title="DataDrivenChemistryPapers: latest papers" href="feed.xml">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/app.js"></script>
+<script defer src="assets/map.js"></script>
+</head>
+<body data-index-key="ddc" data-site-title="DataDrivenChemistryPapers" data-root="">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#1e3a6e"/><path d="M16 6.6l8.1 4.7v9.4L16 25.4l-8.1-4.7v-9.4z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><circle cx="16" cy="6.6" r="2.2" fill="#8cc8ff"/><circle cx="24.1" cy="20.7" r="2.2" fill="#8cc8ff"/><circle cx="7.9" cy="20.7" r="2.2" fill="#8cc8ff"/></svg><span><span class="brand-name">DataDrivenChemistryPapers</span><span class="brand-sub">The open database of data-driven chemistry papers</span></span></a>
+    <nav class="nav" aria-label="Site">
+      <a href="index.html">Latest</a>
+      <a href="search.html">Search</a>
+      <a href="journals.html">Journals</a>
+      <a href="authors.html">Authors</a>
+      <a href="categories/index.html">Categories</a>
+      <a href="archive/index.html">Archive</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap" id="main">
+
+<div class="page-head"><h1>Map</h1><p>The database as a tree: chemistry areas, then their topics, then the papers. Click a branch to open it and a paper to read it. Drag to move, scroll or pinch to zoom.</p></div>
+<p class="map-note">Trial: Catalysis is mapped down to its papers. The other areas list their
+data-driven methods, which open in the search; a paper with several methods is counted under each.</p>
+<div class="map-bar" id="map-bar">
+  <nav class="map-path" id="map-path" aria-label="Open branch"></nav>
+  <span class="grow"></span>
+  <button class="btn btn-small" type="button" data-map="in" aria-label="Zoom in">+</button>
+  <button class="btn btn-small" type="button" data-map="out" aria-label="Zoom out">&minus;</button>
+  <button class="btn btn-small" type="button" data-map="fit">Fit</button>
+  <button class="btn btn-small" type="button" data-map="close">Close all</button>
+</div>
+<div class="map" id="map" data-src="assets/data/map.json">
+  <noscript><p>The map needs JavaScript. The <a href="categories/index.html">categories</a>
+  list the same areas and methods.</p></noscript>
+  <p class="loading">Loading the map…</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <span>&copy; 2026 <a href="https://guruprakashmp.github.io/">Guruprakash M P</a></span>
+    <a href="about.html">About</a>
+    <a href="feed.xml">RSS feed</a>
+    <a href="mailto:guruprakash29011999@gmail.com">Report a correction</a>
+    <span class="grow"></span>
+    <span class="visitors" id="visitors" hidden></span>
+  </div>
+</footer>
+</body>
+</html>

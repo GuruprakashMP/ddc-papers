@@ -339,3 +339,42 @@ main { min-height: 60vh; padding-bottom: 40px; }
 .foot a { color: var(--text-2); }
 .foot .grow { flex: 1; }
 .visitors[hidden] { display: none; }
+
+/* ---------------------------------------------------------------- map page (map.js) */
+.map-note { margin: -4px 0 12px; color: var(--text-3); font-size: 0.86rem; }
+.map-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 8px;
+}
+.map-bar .grow { flex: 1; }
+.map-bar .btn-small { min-width: 34px; justify-content: center; }
+.map-path { font-size: 0.86rem; color: var(--text-3); min-width: 0; overflow-wrap: anywhere; }
+.map-crumb {
+  border: 0; background: none; padding: 2px 2px; font: inherit; color: var(--blue); cursor: pointer;
+}
+.map-crumb:last-child { color: var(--text); font-weight: 600; }
+.map-crumb:hover { text-decoration: underline; }
+.map {
+  position: relative; height: min(76vh, 900px); min-height: 420px; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background-image: radial-gradient(circle, #e5e7eb 1px, transparent 1px); background-size: 22px 22px;
+}
+.map .loading, .map-msg { padding: 18px; color: var(--text-3); }
+.map-svg { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; user-select: none; }
+.map-svg:active { cursor: grabbing; }
+.mn-link { fill: none; stroke-width: 1.6; stroke-opacity: 0.45; }
+.mn { cursor: pointer; transition: opacity 0.2s; }
+.mn-pill { fill: #fff; stroke: var(--line-2); stroke-width: 1; }
+.mn:hover .mn-pill, .mn:focus .mn-pill { stroke: var(--navy); }
+.mn:focus { outline: none; }
+.mn:focus-visible .mn-pill { stroke: var(--focus); stroke-width: 2; }
+.mn-root .mn-pill { fill: var(--navy); stroke: var(--navy); }
+.mn-root .mn-label, .mn-root .mn-count { fill: #fff; }
+.mn-root .mn-dot { fill: #8cc8ff; }
+.mn-more .mn-pill { stroke-dasharray: 4 3; fill: var(--surface-2); }
+.mn-search .mn-pill { fill: var(--surface-2); }
+.mn-label { font: 600 13px var(--sans); fill: var(--text); }
+.mn-count { font: 500 12px var(--sans); fill: var(--text-3); }
+.mn-title { font: 500 14px var(--serif); fill: var(--text); }
+.mn-meta { font: 400 12px var(--sans); fill: var(--text-3); }
+.mn-paper a:hover .mn-title, .mn-paper a:focus .mn-title { fill: var(--blue); text-decoration: underline; }

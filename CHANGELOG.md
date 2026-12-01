@@ -2,6 +2,14 @@
 
 All notable changes to DataDrivenChemistryPapers.
 
+## [Unreleased]
+
+### Added
+- **Map (trial):** `map.html` shows the database as a tree that opens branch by branch:
+  chemistry areas, then, for Catalysis, the kind of catalysis and the reaction (from the
+  title and abstract, `src/ddc/topics.py`), then the papers, which open at their DOI. The
+  other areas list their methods, which open the search. Not yet in the menu.
+
 ## [2.0.0] - 2026-11-27
 
 ### Changed

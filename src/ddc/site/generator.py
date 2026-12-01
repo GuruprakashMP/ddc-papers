@@ -7,6 +7,7 @@ Output layout (all inside the project root, so the folder can be served by GitHu
     authors.html, journals.html  author and journal directories and pages (app.js)
     about.html                 what the index is, how papers are chosen, privacy
     categories/index.html      the chemistry areas and data-driven methods, with counts
+    map.html                   the database as a tree of areas, topics and papers (map.js)
     archive/<YYYY>/<MM>/index.html  every paper of a month, by day (plain HTML)
     feed.xml, sitemap.xml      Atom feed of the latest papers; sitemap for search engines
     assets/                    style.css, app.js, worker.js, fonts (copied from the package)
@@ -14,6 +15,7 @@ Output layout (all inside the project root, so the folder can be served by GitHu
     assets/data/feed.json      the papers added in the last FEED_DAYS days (front page)
     assets/data/papers-<YYYY>.json  the papers published in a year (search, authors, journals)
     assets/data/aff-<YYYY>.json     their affiliations, searched once loaded
+    assets/data/map.json       the map's areas; map-<area>.json, an area's topics and papers
 
 Format 2 data files are compact: a paper is the array
     [id, title, authors, journal, published, doi, categories, url, toc, abstract]
@@ -43,7 +45,8 @@ from xml.sax.saxutils import escape as xml_esc
 from ..models import Paper, normalize_doi
 from ..settings import ASSETS_SRC_DIR, SITE_DIR, Settings
 from ..store import PaperStore
-from ..taxonomy import ALL_NAMES, AREAS, AREA_NAMES, METHODS, area_of
+from ..taxonomy import ALL_NAMES, AREAS, AREA_NAMES, METHOD_NAMES, METHODS, area_of
+from ..topics import GENERAL_KIND, OTHER_REACTIONS
 from .html import (AUTHORS_SHOWN, _q, esc, month_name, page, page_head, paper_card,
                    paper_link, pretty_date, short_date, txt)
 
@@ -97,6 +100,8 @@ def generate_site(settings: Settings, out_dir: Path = SITE_DIR) -> None:
             ("journals", "Journals", "Every journal with papers in the database."),
             ("authors", "Authors", "Every author of a paper in the database.")):
         _write(out_dir / f"{kind}.html", _js_page(kind, title, lede, ctx))
+    _write_map(papers, data_dir, generated)
+    _write(out_dir / "map.html", _map_page(ctx))
     _write(out_dir / "about.html", _about_page(papers, settings, ctx, tocs))
     _write(out_dir / "categories" / "index.html", _categories_page(papers, ctx))
     months = _write_archive(papers, out_dir, ctx, tocs)
@@ -391,6 +396,75 @@ def _js_page(kind: str, title: str, lede: str, ctx: dict) -> str:
 </div>"""
     return page(title=f"{title} · {ctx['site_title']}", content=content, depth=0,
                 active=f"{kind}.html", path=f"{kind}.html", description=lede, **ctx)
+
+
+# The map page (map.html, assets/map.js): areas, then their sub-topics (topics.py), then papers.
+# Areas without sub-topics yet show their methods, which open the search.
+MAP_MIN_GROUP = 5          # smaller reaction groups join "Other reactions"
+
+
+def _map_slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def _write_map(papers: List[Paper], data_dir: Path, generated: str) -> None:
+    """map.json (areas with counts) and map-<area>.json (sub-topics and papers) per mapped area."""
+    by_area: Dict[str, List[Paper]] = defaultdict(list)
+    for p in papers:
+        if p.categories and p.categories[0] in AREA_NAMES:
+            by_area[p.categories[0]].append(p)
+    areas = []
+    for area in sorted(by_area, key=lambda a: (-len(by_area[a]), a)):
+        items = by_area[area]
+        entry = {"n": area, "c": len(items)}
+        if any(p.topic for p in items):
+            kinds: Dict[str, Dict[str, List[Paper]]] = defaultdict(lambda: defaultdict(list))
+            for p in items:
+                kind, _, reaction = (p.topic or f"{GENERAL_KIND} / {OTHER_REACTIONS}").partition(" / ")
+                kinds[kind][reaction or OTHER_REACTIONS].append(p)
+            tree = []
+            for kind in sorted(kinds, key=lambda k: (k == GENERAL_KIND, -sum(map(len, kinds[k].values())), k)):
+                groups = kinds[kind]
+                for name in [g for g in groups if g != OTHER_REACTIONS and len(groups[g]) < MAP_MIN_GROUP]:
+                    groups[OTHER_REACTIONS].extend(groups.pop(name))
+                branch = []
+                for name in sorted(groups, key=lambda g: (g == OTHER_REACTIONS, -len(groups[g]), g)):
+                    rows = sorted(groups[name], key=lambda p: (_sort_date(p), p.id), reverse=True)
+                    branch.append([name, [[p.title, paper_link(p), p.journal, (p.published or "")[:4]]
+                                          for p in rows]])
+                tree.append([kind, branch])
+            entry["f"] = f"map-{_map_slug(area)}.json"
+            entry["v"] = _dump(data_dir / entry["f"], {"k": tree})
+        else:
+            methods = Counter(c for p in items for c in p.categories[1:] if c in METHOD_NAMES)
+            entry["m"] = [[m, n] for m, n in sorted(methods.items(), key=lambda x: (-x[1], x[0]))]
+        areas.append(entry)
+    _dump(data_dir / "map.json", {"generated": generated, "total": len(papers), "areas": areas})
+
+
+def _map_page(ctx: dict) -> str:
+    content = f"""
+{page_head("Map", "The database as a tree: chemistry areas, then their topics, then the papers. "
+           "Click a branch to open it and a paper to read it. Drag to move, scroll or pinch to zoom.")}
+<p class="map-note">Trial: Catalysis is mapped down to its papers. The other areas list their
+data-driven methods, which open in the search; a paper with several methods is counted under each.</p>
+<div class="map-bar" id="map-bar">
+  <nav class="map-path" id="map-path" aria-label="Open branch"></nav>
+  <span class="grow"></span>
+  <button class="btn btn-small" type="button" data-map="in" aria-label="Zoom in">+</button>
+  <button class="btn btn-small" type="button" data-map="out" aria-label="Zoom out">&minus;</button>
+  <button class="btn btn-small" type="button" data-map="fit">Fit</button>
+  <button class="btn btn-small" type="button" data-map="close">Close all</button>
+</div>
+<div class="map" id="map" data-src="assets/data/map.json">
+  <noscript><p>The map needs JavaScript. The <a href="categories/index.html">categories</a>
+  list the same areas and methods.</p></noscript>
+  <p class="loading">Loading the map…</p>
+</div>"""
+    return page(title=f"Map · {ctx['site_title']}", content=content, depth=0, active="map.html",
+                path="map.html", head_extra='<script defer src="assets/map.js"></script>',
+                description="Every paper in the database as a tree of chemistry areas, topics "
+                            "and papers.", **ctx)
 
 
 def _categories_page(papers: List[Paper], ctx: dict) -> str:

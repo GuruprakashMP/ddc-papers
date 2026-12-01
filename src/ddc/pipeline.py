@@ -23,6 +23,7 @@ from .models import (Paper, RawRecord, dedupe_keys, make_paper_id,
                      normalize_author, normalize_doi)
 from .settings import Settings
 from .store import PaperStore
+from .topics import topic
 
 log = logging.getLogger(__name__)
 
@@ -190,6 +191,7 @@ def process_records(
             affiliations=record.affiliations,
             added=today,
             oa_abstract=record.oa_abstract,
+            topic=topic(categories[0] if categories else "", record.title, record.abstract),
         )
         for key in keys:
             seen[key] = paper.id

@@ -128,6 +128,8 @@ class Paper:
     # Whether OpenAlex has the paper's abstract: "yes", "no", or "" (not checked). The site
     # uses it to ask the right service for an abstract; the abstract itself is never stored.
     oa_abstract: str = ""
+    # Sub-topic within the area, "<kind> / <reaction>" (see topics.py), for the map page.
+    topic: str = ""
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
