@@ -29,6 +29,33 @@
   "topic": "Magnetic, superconducting and electronic materials"
  },
  {
+  "id": "ff169c9561975480",
+  "title": "Domain-Specific Language Models for Materials Science.",
+  "authors": [
+   "Mayank Shreshtha",
+   "Jacqueline M Cole"
+  ],
+  "journal": "Chemical reviews",
+  "publisher": "",
+  "published": "2026-11-30",
+  "year": 2026,
+  "doi": "10.1021/acs.chemrev.6c00310",
+  "url": "https://doi.org/10.1021/acs.chemrev.6c00310",
+  "source": "pubmed",
+  "categories": [
+   "AI Methods & Tools",
+   "Deep Learning",
+   "Generative Models",
+   "Language Models"
+  ],
+  "tags": [],
+  "relevance_score": 69,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "yes",
+  "topic": "Language models and agents"
+ },
+ {
   "id": "fd98583d9b95bf02",
   "title": "The Fe-S-O ternary phase diagram and inner-core formation in Mars",
   "authors": [
@@ -89,6 +116,32 @@
   "topic": "Electrocatalysis / Hydrogen evolution and water splitting"
  },
  {
+  "id": "f8bbf15248f39e18",
+  "title": "A comparative study of generative artificial intelligence (Poe Assistant and DeepSeek-V3) and machine learning approaches in interval-valued time series prediction for the VN30 index",
+  "authors": [
+   "Tuyet Anh Bui",
+   "Nguyen Thao"
+  ],
+  "journal": "CTU Journal of Innovation and Sustainable Development",
+  "publisher": "Can Tho University",
+  "published": "2026-11-30",
+  "year": 2026,
+  "doi": "10.22144/ctujoisd.2026.069",
+  "url": "https://doi.org/10.22144/ctujoisd.2026.069",
+  "source": "crossref",
+  "categories": [
+   "Drug Discovery",
+   "Classical ML",
+   "Generative Models"
+  ],
+  "tags": [],
+  "relevance_score": 77,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "",
+  "topic": "Molecule generation and design"
+ },
+ {
   "id": "f7e5768e4759a95c",
   "title": "SAT: Structure-Aligned Tokenization with Chemical Knowledge for Explainable SMILES Language Models",
   "authors": [
@@ -138,6 +191,36 @@
   "added": "2026-11-30",
   "oa_abstract": "",
   "topic": "General and other"
+ },
+ {
+  "id": "f3f506b09490c283",
+  "title": "Equivariant Neural Network-Augmented Polarizable Force Fields for Solvent Simulations: Water as an Example",
+  "authors": [
+   "Anoop Ajaya Kumar Nair",
+   "Moritz Sallermann",
+   "Magnus Andreas Hilduberg Christiansen",
+   "Hannes Jónsson",
+   "Elvar Örn Jónsson"
+  ],
+  "journal": "arXiv",
+  "publisher": "arXiv",
+  "published": "2026-11-30",
+  "year": 2026,
+  "doi": "",
+  "url": "http://arxiv.org/abs/2612.00567v1",
+  "source": "arxiv",
+  "categories": [
+   "Computational Chemistry",
+   "Deep Learning",
+   "Graph Neural Networks",
+   "ML Potentials"
+  ],
+  "tags": [],
+  "relevance_score": 94,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "",
+  "topic": "Machine-learned potentials and force fields"
  },
  {
   "id": "f0839deb161e286c",
@@ -809,6 +892,57 @@
   "topic": "Retrosynthesis and synthesis planning"
  },
  {
+  "id": "a1a618f9844a8774",
+  "title": "Computational Evaluation of Chromen‐2‐One‐Oxadiazole Derivatives as Potential Androgen Receptor‐Targeted Candidates",
+  "authors": [
+   "Vanktesh Kumar",
+   "Shubham Kumar",
+   "Pankaj K. Wadhwa"
+  ],
+  "journal": "ChemistrySelect",
+  "publisher": "",
+  "published": "2026-11-30",
+  "year": 2026,
+  "doi": "10.1002/slct.75171",
+  "url": "https://doi.org/10.1002/slct.75171",
+  "source": "semanticscholar",
+  "categories": [
+   "Drug Discovery",
+   "Classical ML"
+  ],
+  "tags": [],
+  "relevance_score": 78,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "yes",
+  "topic": "Bioactivity and QSAR / Nuclear receptors and hormones"
+ },
+ {
+  "id": "9efa98cee47a2dfa",
+  "title": "Revisiting Out-of-Distribution Molecular Property Prediction: Competitive Simple Models and the Importance of Evaluation Design",
+  "authors": [
+   "Wiktor Olszowy"
+  ],
+  "journal": "arXiv",
+  "publisher": "arXiv",
+  "published": "2026-11-30",
+  "year": 2026,
+  "doi": "",
+  "url": "http://arxiv.org/abs/2612.00543v1",
+  "source": "arxiv",
+  "categories": [
+   "Molecular Properties & Design",
+   "Classical ML",
+   "Graph Neural Networks"
+  ],
+  "tags": [],
+  "relevance_score": 80,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "",
+  "topic": "Representations and chemical space"
+ },
+ {
   "id": "9bf9bc7964ce24f3",
   "title": "Alpha-Mod: Structure Prediction of Chemically Modified Peptides Using Machine Learning Force Fields",
   "authors": [
@@ -1114,6 +1248,33 @@
   "added": "2026-12-01",
   "oa_abstract": "",
   "topic": "Representations, benchmarks and datasets"
+ },
+ {
+  "id": "7efd9091b4e2e129",
+  "title": "ChemSteer: Controllable Molecular Generation via Locally Linear Steering in Chemical Language Models",
+  "authors": [
+   "Sathvika Anand",
+   "Callie Sardina",
+   "Ambuj Singh"
+  ],
+  "journal": "arXiv",
+  "publisher": "arXiv",
+  "published": "2026-11-30",
+  "year": 2026,
+  "doi": "",
+  "url": "http://arxiv.org/abs/2612.00454v1",
+  "source": "arxiv",
+  "categories": [
+   "Molecular Properties & Design",
+   "Generative Models",
+   "Language Models"
+  ],
+  "tags": [],
+  "relevance_score": 90,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "",
+  "topic": "Representations and chemical space"
  },
  {
   "id": "7ad9d8c3a74d40a1",
@@ -1969,6 +2130,32 @@
   "added": "2026-11-30",
   "oa_abstract": "",
   "topic": "General and other"
+ },
+ {
+  "id": "1a11f4fc270a2ea3",
+  "title": "Knowledge Transfer from a Universal Interatomic Potential to a Universal Electron Density Model",
+  "authors": [
+   "Xin Chen",
+   "Xinyan Zhang",
+   "Duo Wang"
+  ],
+  "journal": "arXiv",
+  "publisher": "arXiv",
+  "published": "2026-11-30",
+  "year": 2026,
+  "doi": "",
+  "url": "http://arxiv.org/abs/2611.41300v2",
+  "source": "arxiv",
+  "categories": [
+   "Computational Chemistry",
+   "ML Potentials"
+  ],
+  "tags": [],
+  "relevance_score": 74,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "",
+  "topic": "Machine-learned potentials and force fields"
  },
  {
   "id": "15e265f047c07e90",
@@ -3162,6 +3349,32 @@
   "topic": "Water treatment and adsorption"
  },
  {
+  "id": "fb466e7f7eeefdae",
+  "title": "Machine Learning for QSAR Modeling of the Antibacterial Activity of Lactiplantibacillus plantarum Bacteriocins",
+  "authors": [
+   "A.G. Bozhkova",
+   "N.L. Shimanovsky",
+   "A.R. Melkumyan"
+  ],
+  "journal": "Doklady Meždunarodnoj konferencii \"Matematičeskaâ biologiâ i bioinformatika\"",
+  "publisher": "",
+  "published": "2026-11-28",
+  "year": 2026,
+  "doi": "10.17537/icmbb26.79",
+  "url": "https://doi.org/10.17537/icmbb26.79",
+  "source": "openalex",
+  "categories": [
+   "Drug Discovery",
+   "Classical ML"
+  ],
+  "tags": [],
+  "relevance_score": 100,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "yes",
+  "topic": "Antibacterials, antivirals and natural products"
+ },
+ {
   "id": "f5e50941c707248d",
   "title": "Graph-based virtual screening workflow integrating deep learning and high throughput screening discovers ursolic acid alleviates inflammatory skin disorder.",
   "authors": [
@@ -3317,6 +3530,35 @@
   "added": "2026-11-28",
   "oa_abstract": "",
   "topic": "Magnetic, superconducting and electronic materials"
+ },
+ {
+  "id": "d8fc1fd1bef4531c",
+  "title": "Scalable Catalytic Ceramic Membranes with Descriptor-Guided Electronic Coordination Engineering for Sustainable Wastewater Treatment.",
+  "authors": [
+   "Yanling Chen",
+   "Ao Ma",
+   "Xiaowen Wu",
+   "Yunqian Wang",
+   "Xiaoguang Duan",
+   "Yunkun Wang"
+  ],
+  "journal": "Environmental science & technology",
+  "publisher": "",
+  "published": "2026-11-28",
+  "year": 2026,
+  "doi": "10.1021/acs.est.6c11416",
+  "url": "https://doi.org/10.1021/acs.est.6c11416",
+  "source": "pubmed",
+  "categories": [
+   "Catalysis",
+   "Classical ML"
+  ],
+  "tags": [],
+  "relevance_score": 73,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "yes",
+  "topic": "Heterogeneous catalysis / Pollutant degradation"
  },
  {
   "id": "d6c641645b4cfce6",
@@ -3736,6 +3978,33 @@
   "added": "2026-12-01",
   "oa_abstract": "yes",
   "topic": "2D materials and nanomaterials"
+ },
+ {
+  "id": "6db2523ea51c246f",
+  "title": "Predicting the Marshall Stability of Asphalt Mixtures Using an Interpretable LightGBM–SVR Residual-Learning Model",
+  "authors": [
+   "Sulaiman Hafez Salem Reza",
+   "Md Ehtesamul Haque",
+   "Md Arifuzzaman"
+  ],
+  "journal": "Journal of Composites Science",
+  "publisher": "MDPI AG",
+  "published": "2026-11-28",
+  "year": 2026,
+  "doi": "10.3390/jcs10120642",
+  "url": "https://doi.org/10.3390/jcs10120642",
+  "source": "crossref",
+  "categories": [
+   "Materials",
+   "Classical ML",
+   "Bayesian Optimization & Active Learning"
+  ],
+  "tags": [],
+  "relevance_score": 73,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "",
+  "topic": "General and other"
  },
  {
   "id": "618e71aeb5ba5d47",
@@ -7094,6 +7363,39 @@
   "added": "2026-11-26",
   "oa_abstract": "yes",
   "topic": "Machine-learned potentials and force fields"
+ },
+ {
+  "id": "e978f470b344fbb9",
+  "title": "CORD-NMR: Component-Oriented Signal Reduction and Predicted Database-Assisted Dereplication of Complex Natural Product Mixtures.",
+  "authors": [
+   "Tingcai Dong",
+   "Chuanling Deng",
+   "Zhaofei Wen",
+   "Jugui Yang",
+   "Yan Luo",
+   "Wenhao Yang",
+   "Shengqi Zhang",
+   "Li Zhu",
+   "Zhongtao Ding",
+   "Le Cai"
+  ],
+  "journal": "Journal of agricultural and food chemistry",
+  "publisher": "",
+  "published": "2026-11-25",
+  "year": 2026,
+  "doi": "10.1021/acs.jafc.6c10486",
+  "url": "https://doi.org/10.1021/acs.jafc.6c10486",
+  "source": "pubmed",
+  "categories": [
+   "Spectroscopy & Analysis",
+   "Classical ML"
+  ],
+  "tags": [],
+  "relevance_score": 71,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "yes",
+  "topic": "NMR spectroscopy"
  },
  {
   "id": "e4cc14932e86332e",
@@ -12961,6 +13263,45 @@
   "topic": "Chromatography and separations"
  },
  {
+  "id": "0e8aee7360d471f7",
+  "title": "AI-Driven Cross-Scale Simulation of Lithium Batteries.",
+  "authors": [
+   "Qiliang Zhang",
+   "Juntao Zhao",
+   "Hanming Li",
+   "Peiyu Chen",
+   "Genming Lai",
+   "Zekai Liu",
+   "Jianwei Li",
+   "Ruiqi Zhang",
+   "Chi Fang",
+   "Fangchao Rong",
+   "Yunxing Zuo",
+   "Jiaxin Zheng",
+   "Bo Xu",
+   "Chuying Ouyang"
+  ],
+  "journal": "ACS nano",
+  "publisher": "",
+  "published": "2026-11-20",
+  "year": 2026,
+  "doi": "10.1021/acsnano.6c15838",
+  "url": "https://doi.org/10.1021/acsnano.6c15838",
+  "source": "pubmed",
+  "categories": [
+   "Energy & Electrochemistry",
+   "Deep Learning",
+   "Generative Models",
+   "ML Potentials"
+  ],
+  "tags": [],
+  "relevance_score": 82,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "yes",
+  "topic": "Battery electrodes and materials"
+ },
+ {
   "id": "095d698c4250d5d8",
   "title": "BAYESIAN OPTIMIZATION IN MACHINE LEARNING FOR COMPUTATIONAL CHEMISTRY: APPLICATIONS AND CHALLENGES",
   "authors": [
@@ -13725,6 +14066,34 @@
   "added": "2026-11-27",
   "oa_abstract": "yes",
   "topic": "General and other"
+ },
+ {
+  "id": "4b4bbfc9c5667774",
+  "title": "Artificial Intelligence for Environmental Monitoring: Prediction of PAH Contamination in Riverine Sediments",
+  "authors": [
+   "Mariem Trifi",
+   "Anis Gasmi",
+   "Dhouha Achour",
+   "Cristina Carbone"
+  ],
+  "journal": "Wiley eBooks",
+  "publisher": "Wiley",
+  "published": "2026-11-19",
+  "year": 2026,
+  "doi": "10.1002/9781394424597.ch06",
+  "url": "https://doi.org/10.1002/9781394424597.ch06",
+  "source": "openalex",
+  "categories": [
+   "Environmental Chemistry",
+   "Classical ML",
+   "Deep Learning"
+  ],
+  "tags": [],
+  "relevance_score": 68,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "yes",
+  "topic": "Soil, sediments and environmental fate"
  },
  {
   "id": "472ca9f1167d18e3",
@@ -20669,6 +21038,36 @@
   "topic": "Perovskites, semiconductors and photovoltaics"
  },
  {
+  "id": "d5fec5ba13aa9036",
+  "title": "Novel Molecular Descriptors for ADME Prediction in Beyond Rule of Five Chemical Space.",
+  "authors": [
+   "Jeremy O Jones",
+   "Robert Fraczkiewicz",
+   "Rafal A Bachorz",
+   "Vladimir Chupakhin",
+   "Michael Lawless",
+   "David Miller",
+   "Viera Lukacova"
+  ],
+  "journal": "Molecular pharmaceutics",
+  "publisher": "",
+  "published": "2026-11-12",
+  "year": 2026,
+  "doi": "10.1021/acs.molpharmaceut.6c01212",
+  "url": "https://doi.org/10.1021/acs.molpharmaceut.6c01212",
+  "source": "pubmed",
+  "categories": [
+   "Drug Discovery",
+   "Classical ML"
+  ],
+  "tags": [],
+  "relevance_score": 98,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "yes",
+  "topic": "ADMET and toxicity"
+ },
+ {
   "id": "c01b625bcf9cff55",
   "title": "Applications of Computational Chemistry and Machine Learning in Metal–Organic Frameworks",
   "authors": [
@@ -22595,6 +22994,34 @@
   "topic": "Machine-learned potentials and force fields"
  },
  {
+  "id": "f2adcadbaba9f01a",
+  "title": "Dynamic Metal Encapsulation in a Pt/TiOx system Regulated by Pt-Assisted TiO2 Amorphization.",
+  "authors": [
+   "Dongxiao Chen",
+   "Qian-Yu Liu",
+   "Cheng Shang",
+   "Zhi-Pan Liu"
+  ],
+  "journal": "Journal of the American Chemical Society",
+  "publisher": "",
+  "published": "2026-11-10",
+  "year": 2026,
+  "doi": "10.1021/jacs.6c19944",
+  "url": "https://doi.org/10.1021/jacs.6c19944",
+  "source": "pubmed",
+  "categories": [
+   "Catalysis",
+   "Classical ML",
+   "Data Mining"
+  ],
+  "tags": [],
+  "relevance_score": 89,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "yes",
+  "topic": "Heterogeneous catalysis / Oxidation"
+ },
+ {
   "id": "ed6429665ec368da",
   "title": "Rapid identification of potent CD38 inhibitors via integrated AI- and structure-based methods.",
   "authors": [
@@ -23564,6 +23991,35 @@
   "added": "2026-11-27",
   "oa_abstract": "yes",
   "topic": "Reaction conditions and optimization"
+ },
+ {
+  "id": "5be8ff2d869476fd",
+  "title": "Clarification of Data Set Origin and Attribution in \"Machine Learning for Toxicity Prediction Using Chemical Structures: Pillars for Success in the Real World\".",
+  "authors": [
+   "Sankalp Jain",
+   "Vishal B Siramshetty",
+   "Eugene N Muratov",
+   "Alexander Tropsha",
+   "Alexey V Zakharov"
+  ],
+  "journal": "Chemical research in toxicology",
+  "publisher": "",
+  "published": "2026-11-10",
+  "year": 2026,
+  "doi": "10.1021/acs.chemrestox.6c00453",
+  "url": "https://doi.org/10.1021/acs.chemrestox.6c00453",
+  "source": "pubmed",
+  "categories": [
+   "Drug Discovery",
+   "Classical ML",
+   "Data Mining"
+  ],
+  "tags": [],
+  "relevance_score": 81,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "yes",
+  "topic": "ADMET and toxicity"
  },
  {
   "id": "582014e6861fefc0",
@@ -25232,6 +25688,35 @@
   "added": "2026-11-10",
   "oa_abstract": "",
   "topic": "Electronic structure and DFT"
+ },
+ {
+  "id": "250712f63a7094e2",
+  "title": "From Correlation to Causation: A Hybrid Physics-Data Approach with Double Machine Learning for Interpretable Phosphorus Regulation in Water Systems.",
+  "authors": [
+   "Mengyao An",
+   "Zhaocai Wang",
+   "Ning Deng",
+   "Fuping Jiang",
+   "Jiachen Kong"
+  ],
+  "journal": "Environmental science & technology",
+  "publisher": "",
+  "published": "2026-11-09",
+  "year": 2026,
+  "doi": "10.1021/acs.est.6c09855",
+  "url": "https://doi.org/10.1021/acs.est.6c09855",
+  "source": "pubmed",
+  "categories": [
+   "Environmental Chemistry",
+   "Classical ML",
+   "Deep Learning"
+  ],
+  "tags": [],
+  "relevance_score": 72,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "yes",
+  "topic": "General and other"
  },
  {
   "id": "24d8e84d5f8acfcb",
@@ -31219,6 +31704,33 @@
   "topic": "Molecule generation and design"
  },
  {
+  "id": "ed6be7eeeaa588e9",
+  "title": "Geographical origin authentication of spotted seabass using fatty acid fingerprints and machine learning",
+  "authors": [
+   "Junho Yang",
+   "Jiyoung Shin",
+   "Seungjun Lee"
+  ],
+  "journal": "Journal of Food Composition and Analysis",
+  "publisher": "Elsevier BV",
+  "published": "2026-11-01",
+  "year": 2026,
+  "doi": "10.1016/j.jfca.2026.109747",
+  "url": "https://doi.org/10.1016/j.jfca.2026.109747",
+  "source": "crossref",
+  "categories": [
+   "Spectroscopy & Analysis",
+   "Classical ML",
+   "Chemometrics"
+  ],
+  "tags": [],
+  "relevance_score": 77,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "yes",
+  "topic": "Food, herbal and quality analysis"
+ },
+ {
   "id": "e77c2b13ab2f247b",
   "title": "Prediction of Phosphorus Removal Adsorption Performance and Multi-objective Optimization Based on CatBoostLightGBM and SHAP Explanation",
   "authors": [
@@ -34439,6 +34951,36 @@
   "added": "2026-11-27",
   "oa_abstract": "yes",
   "topic": "Drug–target interaction and repurposing"
+ },
+ {
+  "id": "11eff42234da6c63",
+  "title": "Study on the differences in aroma compounds of ancient tree white tea from different regions in Yunnan",
+  "authors": [
+   "Xiaoxin Ye",
+   "Baiqing Zeng",
+   "Rong Wang",
+   "Jin Zhou",
+   "Ya zhu",
+   "Zhiguo Shan",
+   "Chunhua Zhang"
+  ],
+  "journal": "Food Chemistry: X",
+  "publisher": "Elsevier BV",
+  "published": "2026-11-01",
+  "year": 2026,
+  "doi": "10.1016/j.fochx.2026.104873",
+  "url": "https://doi.org/10.1016/j.fochx.2026.104873",
+  "source": "crossref",
+  "categories": [
+   "Spectroscopy & Analysis",
+   "Chemometrics"
+  ],
+  "tags": [],
+  "relevance_score": 75,
+  "affiliations": [],
+  "added": "2026-12-03",
+  "oa_abstract": "yes",
+  "topic": "Food, herbal and quality analysis"
  },
  {
   "id": "1191d6420ac3c0ca",
