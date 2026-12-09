@@ -1,5 +1,34 @@
 [
  {
+  "id": "ed08d452ff849469",
+  "title": "Molecular dynamics simulations of MXenes: interatomic potentials, predictive reliability, and machine-learning opportunities",
+  "authors": [
+   "Md Ashikur Rahman",
+   "Ning Zhang"
+  ],
+  "journal": "Nanoscale Advances",
+  "publisher": "Royal Society of Chemistry",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1039/d6na00908e",
+  "url": "https://doi.org/10.1039/d6na00908e",
+  "source": "openalex",
+  "categories": [
+   "Computational Chemistry",
+   "Generative Models",
+   "ML Potentials",
+   "Bayesian Optimization & Active Learning"
+  ],
+  "tags": [],
+  "relevance_score": 98,
+  "affiliations": [
+   "Baylor University"
+  ],
+  "added": "2026-12-09",
+  "oa_abstract": "yes",
+  "topic": "Machine-learned potentials and force fields"
+ },
+ {
   "id": "ea80b1e7c9022043",
   "title": "The use of artificial intelligence in the planning of orthognathic surgery: Prospective ‘Man versus Machine’ validation of a prototype for automated surgical planning",
   "authors": [
@@ -244,6 +273,60 @@
   "added": "2026-12-01",
   "oa_abstract": "",
   "topic": "Sensors and electronic noses"
+ },
+ {
+  "id": "c517ca563ba4cf60",
+  "title": "Regime-aware active learning for hybrid-functional bandgap prediction across a gap-unfiltered A2BB′O6 double-perovskite space",
+  "authors": [
+   "Hatef Shahmohamadi",
+   "Jiří Hostaš",
+   "Daya Gaur",
+   "Maicon Pierre Lourenço",
+   "Dennis Salahub"
+  ],
+  "journal": "Digital Discovery",
+  "publisher": "Royal Society of Chemistry (RSC)",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1039/d6dd00610h",
+  "url": "https://doi.org/10.1039/d6dd00610h",
+  "source": "crossref",
+  "categories": [
+   "Materials",
+   "Bayesian Optimization & Active Learning"
+  ],
+  "tags": [],
+  "relevance_score": 89,
+  "affiliations": [],
+  "added": "2026-12-09",
+  "oa_abstract": "",
+  "topic": "Perovskites, semiconductors and photovoltaics"
+ },
+ {
+  "id": "b9827cd06384cbb3",
+  "title": "High-throughput DFT-driven physics-informed transfer learning for predicting the formation energy of Sb-based binary alloys",
+  "authors": [
+   "Zhengwei Wang",
+   "Wenzhi Xia",
+   "Meng Xiong"
+  ],
+  "journal": "Materials Today Communications",
+  "publisher": "Elsevier BV",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1016/j.mtcomm.2026.116875",
+  "url": "https://doi.org/10.1016/j.mtcomm.2026.116875",
+  "source": "crossref",
+  "categories": [
+   "Materials",
+   "Classical ML"
+  ],
+  "tags": [],
+  "relevance_score": 80,
+  "affiliations": [],
+  "added": "2026-12-09",
+  "oa_abstract": "yes",
+  "topic": "Alloys and metals"
  },
  {
   "id": "b09a750699e5ed3a",
@@ -1007,6 +1090,32 @@
   "topic": "General and other"
  },
  {
+  "id": "2385f150ee82aa73",
+  "title": "Machine Learning-Driven Prediction and Constrained Optimization of Hydrogen-Rich Syngas Production From Waste Biomass Gasification",
+  "authors": [
+   "Mehmet Utku Öztürk",
+   "Özgün Tezer",
+   "Azize Ayol"
+  ],
+  "journal": "International Journal of Hydrogen Energy",
+  "publisher": "Elsevier BV",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1016/j.ijhydene.2026.159136",
+  "url": "https://doi.org/10.1016/j.ijhydene.2026.159136",
+  "source": "crossref",
+  "categories": [
+   "Chemical Engineering",
+   "Classical ML"
+  ],
+  "tags": [],
+  "relevance_score": 64,
+  "affiliations": [],
+  "added": "2026-12-09",
+  "oa_abstract": "",
+  "topic": "Reactors, combustion and pyrolysis"
+ },
+ {
   "id": "1cdb63f52827fc95",
   "title": "Does ESG really matter? Rethinking firm valuation through econometrics and machine learning",
   "authors": [
@@ -1088,6 +1197,35 @@
   "affiliations": [],
   "added": "2026-12-04",
   "oa_abstract": "no",
+  "topic": "General and other"
+ },
+ {
+  "id": "01d26f2222d2f3c2",
+  "title": "Machine-Learning-Guided Design of Transition-Metal-Doped TMD Interfaces for Transformer Fault-Gas Sensing",
+  "authors": [
+   "Yong Wang",
+   "Xiao Wei",
+   "Yiyi Zhang",
+   "Pengfei Jia",
+   "Zhiyi Pang"
+  ],
+  "journal": "Journal of Materials Chemistry A",
+  "publisher": "Royal Society of Chemistry (RSC)",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1039/d6ta07862a",
+  "url": "https://doi.org/10.1039/d6ta07862a",
+  "source": "crossref",
+  "categories": [
+   "Materials",
+   "Classical ML",
+   "Deep Learning"
+  ],
+  "tags": [],
+  "relevance_score": 64,
+  "affiliations": [],
+  "added": "2026-12-09",
+  "oa_abstract": "",
   "topic": "General and other"
  }
 ]
