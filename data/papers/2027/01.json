@@ -1,5 +1,37 @@
 [
  {
+  "id": "ee5fd77f9b960c1e",
+  "title": "Explainable machine learning for color prediction and formulation adjustment in powder coating manufacturing",
+  "authors": [
+   "Yujie Zhang",
+   "Zhengyuan Deng",
+   "Jiahao Zhong",
+   "Yingchun Liu",
+   "Bo-mei Liu",
+   "Yongsheng Han",
+   "Wei Liu",
+   "Jesse Zhu",
+   "Hui Zhang"
+  ],
+  "journal": "Journal of Manufacturing Processes",
+  "publisher": "Elsevier BV",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1016/j.jmapro.2026.11.101",
+  "url": "https://doi.org/10.1016/j.jmapro.2026.11.101",
+  "source": "crossref",
+  "categories": [
+   "Spectroscopy & Analysis",
+   "Classical ML"
+  ],
+  "tags": [],
+  "relevance_score": 70,
+  "affiliations": [],
+  "added": "2026-12-10",
+  "oa_abstract": "",
+  "topic": "General and other"
+ },
+ {
   "id": "ed08d452ff849469",
   "title": "Molecular dynamics simulations of MXenes: interatomic potentials, predictive reliability, and machine-learning opportunities",
   "authors": [
@@ -437,6 +469,36 @@
   "topic": "General and other"
  },
  {
+  "id": "a0d5cf80f0a02a8f",
+  "title": "The representation defines the evidence: a descriptor grammar for chemically auditable MOF adsorption machine learning",
+  "authors": [
+   "Hosein Alimardani",
+   "Shayan Abaei",
+   "Fatemeh Masoudi",
+   "Mehrdad Asgari"
+  ],
+  "journal": "Journal of Materials Chemistry A",
+  "publisher": "Royal Society of Chemistry",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1039/d6ta06884g",
+  "url": "https://doi.org/10.1039/d6ta06884g",
+  "source": "openalex",
+  "categories": [
+   "Materials",
+   "Classical ML"
+  ],
+  "tags": [],
+  "relevance_score": 97,
+  "affiliations": [
+   "University of Tehran",
+   "University of Cambridge"
+  ],
+  "added": "2026-12-10",
+  "oa_abstract": "yes",
+  "topic": "Metal–organic frameworks and porous materials"
+ },
+ {
   "id": "92d24e2ec4f9b5ff",
   "title": "Machine learning for alloy design: from predictive accuracy to experimental decisions",
   "authors": [
@@ -658,6 +720,36 @@
   "added": "2026-12-04",
   "oa_abstract": "",
   "topic": "Alloys and metals"
+ },
+ {
+  "id": "6f6d68233d944db7",
+  "title": "Gaussian Process Transfer Active Learning for Data-Efficient Gas Mixtures Adsorption Predictions in Metal Organic Frameworks (MOFs)",
+  "authors": [
+   "Ashiat Bakare",
+   "Etinosa Osaro",
+   "Krishnendu Mukherjee",
+   "Zhongyu Cheng",
+   "Alexander William Dowling",
+   "Yamil J Colon"
+  ],
+  "journal": "Digital Discovery",
+  "publisher": "Royal Society of Chemistry (RSC)",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1039/d6dd00631k",
+  "url": "https://doi.org/10.1039/d6dd00631k",
+  "source": "crossref",
+  "categories": [
+   "Materials",
+   "Classical ML",
+   "Bayesian Optimization & Active Learning"
+  ],
+  "tags": [],
+  "relevance_score": 71,
+  "affiliations": [],
+  "added": "2026-12-10",
+  "oa_abstract": "",
+  "topic": "Metal–organic frameworks and porous materials"
  },
  {
   "id": "6e86aba1efdf3c62",
@@ -1141,6 +1233,35 @@
   "added": "2026-12-05",
   "oa_abstract": "yes",
   "topic": "General and other"
+ },
+ {
+  "id": "1993fc38c9e690dd",
+  "title": "Unlocking a ternary sulfide superionic conductor with liquid-like dynamics via machine learning interatomic potential enabled structure search and phase diagram construction",
+  "authors": [
+   "Chaohong Guan",
+   "Yucheng Fu",
+   "Zhan Yu",
+   "Renyu Cai",
+   "Hong Zhu",
+   "Xiaoqin Zeng"
+  ],
+  "journal": "Chemical Science",
+  "publisher": "Royal Society of Chemistry (RSC)",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1039/d6sc07094a",
+  "url": "https://doi.org/10.1039/d6sc07094a",
+  "source": "crossref",
+  "categories": [
+   "Computational Chemistry",
+   "ML Potentials"
+  ],
+  "tags": [],
+  "relevance_score": 96,
+  "affiliations": [],
+  "added": "2026-12-10",
+  "oa_abstract": "",
+  "topic": "Machine-learned potentials and force fields"
  },
  {
   "id": "1934cca2463661db",
