@@ -30,6 +30,32 @@
   "topic": "General and other"
  },
  {
+  "id": "f6d12d4ac3c813fd",
+  "title": "Active Learning–Driven Discovery of BPA-Free Dental Resin Candidates through Backbone Screening and Cured-Network Validation",
+  "authors": [
+   "Sai Harshit Harshit Balantrapu",
+   "Sabrina Sochacki",
+   "Ganesh Sivaraman"
+  ],
+  "journal": "Digital Discovery",
+  "publisher": "Royal Society of Chemistry (RSC)",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1039/d6dd00689b",
+  "url": "https://doi.org/10.1039/d6dd00689b",
+  "source": "crossref",
+  "categories": [
+   "Materials",
+   "Bayesian Optimization & Active Learning"
+  ],
+  "tags": [],
+  "relevance_score": 86,
+  "affiliations": [],
+  "added": "2026-12-18",
+  "oa_abstract": "yes",
+  "topic": "Mechanical and thermal properties"
+ },
+ {
   "id": "f25a342e91324f5e",
   "title": "Generative models in industrial drug discovery: perspectives from REINVENT",
   "authors": [
@@ -326,6 +352,41 @@
   "topic": "General and other"
  },
  {
+  "id": "d4454feab974e941",
+  "title": "Closed-loop autonomous molecular discovery via LLM-orchestrated active learning with property-guided generative model",
+  "authors": [
+   "Jirui Jin",
+   "Cheng Hui Zeng",
+   "Yuanhui Pan",
+   "Yunrui Yan",
+   "Zhantao Chen",
+   "Mingjie Liu"
+  ],
+  "journal": "RSC Advances",
+  "publisher": "Royal Society of Chemistry",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1039/d6ra10717f",
+  "url": "https://doi.org/10.1039/d6ra10717f",
+  "source": "openalex",
+  "categories": [
+   "Drug Discovery",
+   "Generative Models",
+   "Language Models",
+   "Bayesian Optimization & Active Learning"
+  ],
+  "tags": [],
+  "relevance_score": 98,
+  "affiliations": [
+   "University of Florida",
+   "Texas Materials Institute",
+   "The University of Texas at Austin"
+  ],
+  "added": "2026-12-18",
+  "oa_abstract": "yes",
+  "topic": "Molecule generation and design"
+ },
+ {
   "id": "d35fcf2807cdadfa",
   "title": "Endpoint-specific transferability and uncertainty auditing of machine learning models for solid phase extraction of pharmaceuticals and personal care products from water",
   "authors": [
@@ -502,6 +563,41 @@
   "added": "2026-12-05",
   "oa_abstract": "yes",
   "topic": "Synthesis, characterization and autonomous labs"
+ },
+ {
+  "id": "c6ee48f5d1f397b1",
+  "title": "Machine learning guided composition–processing design of NiTi-based shape memory alloys via explicit prediction of the transformation path",
+  "authors": [
+   "Zepei Yao",
+   "Yuxuan Chen",
+   "Ruoyuan Li",
+   "Xuan Sun",
+   "Chong Ma",
+   "Jiaxin Shi",
+   "Ruoran Wu",
+   "Xiangrong Zhang",
+   "Tianyou Wang",
+   "Xinjie Huang",
+   "Yupeng Ye",
+   "Junsong Zhang"
+  ],
+  "journal": "Journal of Alloys and Compounds",
+  "publisher": "Elsevier BV",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1016/j.jallcom.2026.193178",
+  "url": "https://doi.org/10.1016/j.jallcom.2026.193178",
+  "source": "crossref",
+  "categories": [
+   "Materials",
+   "Classical ML"
+  ],
+  "tags": [],
+  "relevance_score": 96,
+  "affiliations": [],
+  "added": "2026-12-18",
+  "oa_abstract": "no",
+  "topic": "Alloys and metals"
  },
  {
   "id": "c6aebc68829a7c9e",
@@ -880,6 +976,34 @@
   "topic": "2D materials and nanomaterials"
  },
  {
+  "id": "991fef32fa8d6501",
+  "title": "Machine-learning forcefield molecular dynamics simulations of TMAO zwitterion solvation",
+  "authors": [
+   "Xufeng Liu",
+   "Pranab Sarker",
+   "Size Zheng",
+   "Yi Liu",
+   "Tao Wei"
+  ],
+  "journal": "Physical Chemistry Chemical Physics",
+  "publisher": "Royal Society of Chemistry (RSC)",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1039/d6cp02437h",
+  "url": "https://doi.org/10.1039/d6cp02437h",
+  "source": "crossref",
+  "categories": [
+   "Computational Chemistry",
+   "ML Potentials"
+  ],
+  "tags": [],
+  "relevance_score": 77,
+  "affiliations": [],
+  "added": "2026-12-18",
+  "oa_abstract": "yes",
+  "topic": "Machine-learned potentials and force fields"
+ },
+ {
   "id": "92d24e2ec4f9b5ff",
   "title": "Machine learning for alloy design: from predictive accuracy to experimental decisions",
   "authors": [
@@ -1251,6 +1375,32 @@
   "topic": "General and other"
  },
  {
+  "id": "72e6376624690edf",
+  "title": "Fair Model Comparison: Avoiding Overfit, Data Leakage, Biased Modelling. Recommended Techniques for Consistence, Scaling, Standards, Applicability Domain",
+  "authors": [
+   "Karoly Heberger"
+  ],
+  "journal": "Digital Discovery",
+  "publisher": "Royal Society of Chemistry (RSC)",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1039/d6dd00380j",
+  "url": "https://doi.org/10.1039/d6dd00380j",
+  "source": "crossref",
+  "categories": [
+   "Spectroscopy & Analysis",
+   "Classical ML",
+   "Deep Learning",
+   "Chemometrics"
+  ],
+  "tags": [],
+  "relevance_score": 76,
+  "affiliations": [],
+  "added": "2026-12-18",
+  "oa_abstract": "yes",
+  "topic": "General and other"
+ },
+ {
   "id": "6f6d68233d944db7",
   "title": "Gaussian Process Transfer Active Learning for Data-Efficient Gas Mixtures Adsorption Predictions in Metal Organic Frameworks (MOFs)",
   "authors": [
@@ -1483,6 +1633,87 @@
   "added": "2026-12-07",
   "oa_abstract": "",
   "topic": "General and other"
+ },
+ {
+  "id": "581d9b6dfbb6e333",
+  "title": "Knowledge Infrastructure: Building Better Ways to Know in Materials Science and Chemistry with Large Language Models",
+  "authors": [
+   "Aritra Roy",
+   "Kevin Shen",
+   "Andrew Macbride",
+   "Awwal Oladipupo",
+   "Ahmad D Abbas",
+   "Abbas A Abdullahi",
+   "Fariha Agbere",
+   "David Obeh Alobo",
+   "Adeel Atta",
+   "Toheeb Balogun",
+   "Christina J Bayard",
+   "Lejla Š Biberić",
+   "Joshua D Bocarsly",
+   "Esma B Boydas",
+   "Defne Circi",
+   "Nathan Daelman",
+   "Aminu R Doguwa",
+   "Sathya Edamadaka",
+   "Christina Ertural",
+   "Matthew Evans",
+   "Merve Fedai",
+   "Thomas Frank",
+   "Abhijeet Gangan",
+   "Jennifer Garland",
+   "Maryam Ghadrdran",
+   "Sara U Gracia",
+   "Gabriel L Graves",
+   "Kevin P Greenman",
+   "Alexander J Haibel",
+   "Nathan D Harms"
+  ],
+  "journal": "Digital Discovery",
+  "publisher": "Royal Society of Chemistry (RSC)",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1039/d6dd00815a",
+  "url": "https://doi.org/10.1039/d6dd00815a",
+  "source": "crossref",
+  "categories": [
+   "AI Methods & Tools",
+   "Language Models"
+  ],
+  "tags": [],
+  "relevance_score": 77,
+  "affiliations": [],
+  "added": "2026-12-18",
+  "oa_abstract": "yes",
+  "topic": "Language models and agents"
+ },
+ {
+  "id": "56b693dffeb25fdd",
+  "title": "Machine learning-assisted colorimetric sensing array for discrimination and prediction of bisphenol A and its analogues",
+  "authors": [
+   "Xiaomin Zhang",
+   "Minfei Fan",
+   "Yali Wu",
+   "Peiqiang Lin",
+   "Liangqia Guo"
+  ],
+  "journal": "Microchemical Journal",
+  "publisher": "Elsevier BV",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1016/j.microc.2026.120706",
+  "url": "https://doi.org/10.1016/j.microc.2026.120706",
+  "source": "crossref",
+  "categories": [
+   "Spectroscopy & Analysis",
+   "Classical ML"
+  ],
+  "tags": [],
+  "relevance_score": 96,
+  "affiliations": [],
+  "added": "2026-12-18",
+  "oa_abstract": "no",
+  "topic": "UV-vis, fluorescence, LIBS and imaging"
  },
  {
   "id": "5398ef7150b4febf",
@@ -2029,6 +2260,34 @@
   "topic": "Machine-learned potentials and force fields"
  },
  {
+  "id": "1949ea515c86cfd2",
+  "title": "Residual-strength-based corrosion classification in heat-exchanger tubes using ultrasonic guided waves and machine learning",
+  "authors": [
+   "Majid Fayazi",
+   "Hosein Rostami",
+   "Mohammad Hossein Soorgee",
+   "Saeid Nickabadi",
+   "Peyman Aghdasi"
+  ],
+  "journal": "Next Materials",
+  "publisher": "Elsevier BV",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1016/j.nxmate.2026.104314",
+  "url": "https://doi.org/10.1016/j.nxmate.2026.104314",
+  "source": "crossref",
+  "categories": [
+   "Materials",
+   "Classical ML"
+  ],
+  "tags": [],
+  "relevance_score": 78,
+  "affiliations": [],
+  "added": "2026-12-18",
+  "oa_abstract": "",
+  "topic": "Mechanical and thermal properties"
+ },
+ {
   "id": "1934cca2463661db",
   "title": "Prediction of the Impact of Global Warming on Regional Economies Based on Machine Learning",
   "authors": [
@@ -2129,6 +2388,33 @@
   "added": "2026-12-16",
   "oa_abstract": "",
   "topic": "2D materials and nanomaterials"
+ },
+ {
+  "id": "0bc410eeb5e9568e",
+  "title": "Lower aggregate prediction error can mask severe underestimation in machine learning models of acute fish toxicity",
+  "authors": [
+   "Haitao Lv",
+   "Jianjun Shi",
+   "Shuo Wang",
+   "Juan Wang"
+  ],
+  "journal": "Journal of Hazardous Materials",
+  "publisher": "Elsevier BV",
+  "published": "2027-01-01",
+  "year": 2027,
+  "doi": "10.1016/j.jhazmat.2026.144537",
+  "url": "https://doi.org/10.1016/j.jhazmat.2026.144537",
+  "source": "crossref",
+  "categories": [
+   "Environmental Chemistry",
+   "Classical ML"
+  ],
+  "tags": [],
+  "relevance_score": 95,
+  "affiliations": [],
+  "added": "2026-12-18",
+  "oa_abstract": "no",
+  "topic": "Pollutants and toxicity"
  },
  {
   "id": "08a126ee73e3dd60",
